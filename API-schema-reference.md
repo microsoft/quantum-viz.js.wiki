@@ -146,14 +146,72 @@ List of target registers that the operation acts on.
 
 ### `Operation.conditionalRender`
 
-Specifies the conditions on when to render the operation. Refer to [ConditionalRender]() for more info.
+Specifies the conditions on when to render the operation. Refer to [ConditionalRender](#ConditionalRender) for more info.
 
 * **Type**: `ConditionalRender`
 * **Required**: No, default: `ConditionalRender.Always`
 
 ### `Operation.dataAttributes`
 
-Specifies custom data attributes to be attached to the HTML element created from this operation. This is mainly used for implementing interactive elements. Refer to [DataAttributes]() for more info.
+Specifies custom data attributes to be attached to the HTML element created from this operation. This is mainly used for implementing interactive elements. Refer to [DataAttributes](#DataAttributes) for more info.
 
 * **Type**: `DataAttributes`
 * **Required**: No
+
+## `Register`
+
+Represents a quantum or classical resource.
+
+**`Register` Properties**
+
+|          | Type           | Description               | Required                          |
+|----------|----------------|---------------------------|-----------------------------------|
+| **type** | `RegisterType` | Type of register.         | No, default: `RegisterType.Qubit` |
+| **qId**  | `integer`      | ID of quantum register.   | &#10003; Yes                      |
+| **cId**  | `integer`      | ID of classical register. | No (needed if classical)          |
+
+
+### `Register.type`
+
+The type of register.
+
+* **Type**: `RegisterType`
+* **Required**: No, default: `RegisterType.Qubit`
+
+### `Register.qId`
+
+ID of quantum register.
+
+* **Type**: `integer`
+* **Required**: &#10003; Yes
+
+### `Register.cId`
+
+ID of classical register. This is only needed if `type` is `RegisterType.Classical`.
+
+* **Type**: `integer`
+* **Required**: No (needed if classical)
+
+## `RegisterType`
+
+Represents the type of the register. Has 2 possible values:
+1. `RegisterType.Qubit` or `0`: quantum register
+2. `RegisterType.Classical` or `1`: classical register
+
+## `ConditionalRender`
+
+Represents the conditions under which to render a given operation. Mainly used for interactive elements, such as classically-controlled operations. Has 4 possible values:
+1. `ConditionalRender.Always` or `0`: always rendered (default)
+2. `ConditionalRender.OnZero` or `1`: only rendered if the outcome of a measurement is `0`
+3. `ConditionalRender.OnOne` or `2`: only rendered if the outcome of a measurement is `1`
+4. `ConditionalRender.AsGroup` or `3`: contains a group of nested operations and renders its immediate children operation a group with a dashed box around it:
+![ConditionalRender.AsGroup](https://user-images.githubusercontent.com/19257435/120563391-70557b00-c3d6-11eb-88a5-a89807f54aa1.png)
+
+## `DataAttributes`
+
+A map of data attributes from the attribute name to its value (e.g. data-{attr}="{val}"):
+```js
+export interface DataAttributes {
+    [attr: string]: string;
+}
+```
