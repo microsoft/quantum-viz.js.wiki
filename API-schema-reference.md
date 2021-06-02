@@ -8,8 +8,8 @@ A `Circuit` object represents the circuit to be visualized.
 
 |                | Type          | Description                     | Required     |
 |----------------|---------------|---------------------------------|--------------|
-| **qubits**     | `Qubit[]`     | List of qubit registers.        | &#10003; Yes |
-| **operations** | `Operation[]` | Ordered sequence of operations. | &#10003; Yes |
+| **qubits**     | [`Qubit[]`](#Qubit)     | List of qubit registers.        | &#10003; Yes |
+| **operations** | [`Operation[]`](#Operation) | Ordered sequence of operations. | &#10003; Yes |
 
 ## `Qubit`
 
@@ -48,15 +48,15 @@ Represents a quantum operation.
 |-----------------------|---------------------|------------------------------------------|-----------------------------------------|
 | **gate**              | `string`            | Label of gate.                           | &#10003; Yes                            |
 | **displayArgs**       | `string`            | Gate arguments to be displayed.          | No                                      |
-| **children**          | `Operation[]`       | Nested operations.                       | No, default: `[]`                       |
+| **children**          | [`Operation[]`](#Operation)       | Nested operations.                       | No, default: `[]`                       |
 | **isMeasurement**     | `boolean`           | Whether gate is a measurement operation. | No, default: `false`                    |
 | **isConditional**     | `boolean`           | Whether gate is a conditional operation. | No, default: `false`                    |
 | **isControlled**      | `boolean`           | Whether gate is a controlled operation.  | No, default: `false`                    |
 | **isAdjoint**         | `boolean`           | Whether gate is an adjoint operation.    | No, default: `false`                    |
-| **controls**          | `Register[]`        | List of control registers.               | No, default: `[]`                       |
-| **targets**           | `Register[]`        | List of target registers.                | &#10003; Yes                            |
-| **conditionalRender** | `ConditionalRender` | Specify when to render operation.        | No, default: `ConditionalRender.Always` |
-| **dataAttributes**    | `DataAttributes`    | Custom HTML data attributes for gate.    | No                                      |
+| **controls**          | [`Register[]`](#Register)        | List of control registers.               | No, default: `[]`                       |
+| **targets**           | [`Register[]`](#Register)        | List of target registers.                | &#10003; Yes                            |
+| **conditionalRender** | [`ConditionalRender`](#ConditionalRender) | Specify when to render operation.        | No, default: `ConditionalRender.Always` |
+| **dataAttributes**    | [`DataAttributes`](#DataAttributes)    | Custom HTML data attributes for gate.    | No                                      |
 
 
 ### `Operation.gate`
@@ -166,7 +166,7 @@ Represents a quantum or classical resource.
 
 |          | Type           | Description               | Required                          |
 |----------|----------------|---------------------------|-----------------------------------|
-| **type** | `RegisterType` | Type of register.         | No, default: `RegisterType.Qubit` |
+| **type** | [`RegisterType`](#registertype-1) | Type of register.         | No, default: `RegisterType.Qubit` |
 | **qId**  | `integer`      | ID of quantum register.   | &#10003; Yes                      |
 | **cId**  | `integer`      | ID of classical register. | No (needed if classical)          |
 
