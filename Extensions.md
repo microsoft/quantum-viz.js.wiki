@@ -41,7 +41,7 @@ qviz.create(sampleCircuit)
     .draw(sampleDiv)
 ```
 
-## `useOnCircuitChange(callback?)`
+## `useOnCircuitChange(callback)`
 
 Trigger callback function when circuit changes
 
