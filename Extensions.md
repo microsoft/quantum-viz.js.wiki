@@ -49,7 +49,7 @@ Trigger callback function when circuit changes
 
 
 **Params**
-- options `PanelOptions` - user-provided options
+- callback `(circuit) => void` - user-provided callback to trigger when circuit changes
 
 ```js
 const callback = (circuit) => {
